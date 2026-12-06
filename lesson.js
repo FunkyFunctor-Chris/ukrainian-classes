@@ -15,7 +15,10 @@
     el.addEventListener('click', () => play(el.dataset.audio));
   });
 
-  $('trt').addEventListener('change', e => document.body.classList.toggle('no-tr', !e.target.checked));
+  // Transliteration: hidden by default, choice remembered per device
+  const setTr = on => { $('trt').checked = on; document.body.classList.toggle('no-tr', !on); };
+  setTr(localStorage.getItem('show-tr') === '1');
+  $('trt').addEventListener('change', e => { setTr(e.target.checked); localStorage.setItem('show-tr', e.target.checked ? '1' : '0'); });
 
   // Tabs (#practice in the URL opens the quiz directly)
   const tabs = document.querySelectorAll('[data-tab]');

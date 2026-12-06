@@ -5,7 +5,7 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 **Read online:** https://funkyfunctor-chris.github.io/ukrainian-classes/
 
 - Click any Cyrillic text to hear it pronounced.
-- Use the "Show transliteration" checkbox to hide the Latin spelling and test your reading.
+- Transliteration (Latin spelling) is hidden by default to practise reading Cyrillic; tick "Show transliteration" to see it (remembered per device).
 - **🎧 Вправи (Practice) tab:** a phone-friendly listening game. Hear a phrase, tap the matching answer (or the question it answers). Rounds are random; score, streak and best streak are tracked. Tick **🇬🇧 Переклад** to add a second step: pick the English meaning of the right phrase, among look-alike traps (e.g. "I am 44" vs "I am 14"). Direct link: `lesson-001.html#practice`.
 
 ## Lessons
