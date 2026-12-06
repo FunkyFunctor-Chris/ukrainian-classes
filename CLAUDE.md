@@ -16,6 +16,10 @@ When Chris pastes new notes:
    - Fill `PAIRS` (practice game): groups of questions `q` and their answers `a`; groups must not share
      valid answers. Every text must exactly match a `td.uk` cell so it has audio (the page logs a console
      warning otherwise).
+   - Fill `MEANINGS` for every `PAIRS` phrase: `[correct English, trap, trap, trap, ...]`. Traps should be
+     near-misses that test real understanding (swapped/nearby numbers, formal vs informal, from vs in, my vs
+     your). Meanings of sibling phrases in the same group are added as traps automatically, so English
+     meanings within a group must be distinct.
 2. **Corrections go in the chat reply only, not in the page.** Keep the notes clean: show the
    correct form, list what was wrong (original → fixed, with a short reason) in the reply.
 3. Transliteration: Ukrainian national system (и = y, і = i, ї = i/yi, я = ia/ya, ю = iu/yu, х = kh, ц = ts).
@@ -33,3 +37,4 @@ lessons**, never later ones. Build this when lesson 2 is added. Things to handle
   phrases need another source (e.g. each lesson's `PAIRS` in its own file, plus a text→audio index
   written by `generate_audio.py`).
 - Groups from different lessons must not share valid answers.
+- `MEANINGS` from earlier lessons must come along too (translation step).

@@ -6,7 +6,7 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 
 - Click any Cyrillic text to hear it pronounced.
 - Use the "Show transliteration" checkbox to hide the Latin spelling and test your reading.
-- **🎧 Вправи (Practice) tab:** a phone-friendly listening game. Hear a phrase, tap the matching answer (or the question it answers). Rounds are random; score, streak and best streak are tracked. Direct link: `lesson-001.html#practice`.
+- **🎧 Вправи (Practice) tab:** a phone-friendly listening game. Hear a phrase, tap the matching answer (or the question it answers). Rounds are random; score, streak and best streak are tracked. Tick **🇬🇧 Переклад** to add a second step: pick the English meaning of the right phrase, among look-alike traps (e.g. "I am 44" vs "I am 14"). Direct link: `lesson-001.html#practice`.
 
 ## Lessons
 
@@ -16,6 +16,7 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 
 1. Create `lesson-NNN.html` (copy an existing lesson; styles and behaviour are shared in `lesson.css` / `lesson.js`). Put Ukrainian text in `<td class="uk">` cells and transliterations in `class="tr"` cells.
    For the practice game, list question/answer groups in the page's `PAIRS` constant: every question in a group is answered by every answer in that group. The texts must match the `td.uk` cells exactly (that is how their audio is found).
+   For the translation step, give each phrase an entry in `MEANINGS`: the correct English first, then at least three traps.
 2. Add a link to it in `index.html` and in the list above.
 3. Generate the audio with [ElevenLabs](https://elevenlabs.io):
 

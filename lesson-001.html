@@ -68,20 +68,6 @@
 </table>
 </div>
 
-<h3>Numbers to build any age</h3>
-<table>
-  <tr><th>#</th><th>Ukrainian</th><th class="tr">Translit.</th><th>#</th><th>Ukrainian</th><th class="tr">Translit.</th></tr>
-  <tr><td>1</td><td class="uk" data-audio="audio/ec47b933d91c.mp3">один</td><td class="tr">odyn</td><td>10</td><td class="uk" data-audio="audio/f37f3a8ffde2.mp3">десять</td><td class="tr">desiat</td></tr>
-  <tr><td>2</td><td class="uk" data-audio="audio/0c5d1b40eee9.mp3">два</td><td class="tr">dva</td><td>12</td><td class="uk" data-audio="audio/ec7a5ff77934.mp3">дванадцять</td><td class="tr">dvanadtsiat</td></tr>
-  <tr><td>3</td><td class="uk" data-audio="audio/e036c709db06.mp3">три</td><td class="tr">try</td><td>20</td><td class="uk" data-audio="audio/e929f41c20da.mp3">двадцять</td><td class="tr">dvadtsiat</td></tr>
-  <tr><td>4</td><td class="uk" data-audio="audio/719c43981e37.mp3">чотири</td><td class="tr">chotyry</td><td>30</td><td class="uk" data-audio="audio/c25d219328ea.mp3">тридцять</td><td class="tr">trydtsiat</td></tr>
-  <tr><td>5</td><td class="uk" data-audio="audio/2abb043fc792.mp3">п’ять</td><td class="tr">piat</td><td>40</td><td class="uk" data-audio="audio/101cd9c6afad.mp3">сорок</td><td class="tr">sorok</td></tr>
-  <tr><td>6</td><td class="uk" data-audio="audio/ec04ec8b6b9b.mp3">шість</td><td class="tr">shist</td><td>50</td><td class="uk" data-audio="audio/0247977aabe5.mp3">п’ятдесят</td><td class="tr">piatdesiat</td></tr>
-  <tr><td>7</td><td class="uk" data-audio="audio/2e0382d9a695.mp3">сім</td><td class="tr">sim</td><td>60</td><td class="uk" data-audio="audio/498f22749295.mp3">шістдесят</td><td class="tr">shistdesiat</td></tr>
-  <tr><td>8</td><td class="uk" data-audio="audio/0a7022605904.mp3">вісім</td><td class="tr">visim</td><td>70</td><td class="uk" data-audio="audio/3ac6336b40f5.mp3">сімдесят</td><td class="tr">simdesiat</td></tr>
-  <tr><td>9</td><td class="uk" data-audio="audio/47c7f3990331.mp3">дев’ять</td><td class="tr">deviat</td><td>80</td><td class="uk" data-audio="audio/1c9aa5eebb99.mp3">вісімдесят</td><td class="tr">visimdesiat</td></tr>
-</table>
-
 <h2>5. Reading tips (Cyrillic ↔ Latin)</h2>
 <table>
   <tr><th>Letter</th><th>Translit.</th><th>Sounds like</th></tr>
@@ -107,6 +93,29 @@ const PAIRS = [
   { q: ['Звідки ви?'], a: ['Я з Канади.', 'Я з Франції.'] },
   { q: ['Скільки вам років?'], a: ['Мені дванадцять років.', 'Мені двадцять два роки.', 'Мені тридцять два роки.', 'Мені сорок чотири роки.', 'Мені сорок п’ять років.'] },
 ];
+
+// Translation step: first entry is correct, the rest are traps (meanings of sibling phrases are added automatically)
+const MEANINGS = {
+  'Привіт!': ['Hi!', 'Bye!', 'Thank you!', 'Good morning!', 'Sorry!'],
+  'Як справи?': ['How are you?', 'Where are you?', 'Who are you?', 'How old are you?'],
+  'А ти як?': ['And you? (informal)', 'And me?', 'And him?', 'Are you OK?'],
+  'А ви як?': ['And you? (formal)', 'And us?', 'And them?', 'Are you OK?'],
+  'Добре, дякую.': ['Good, thanks.', 'Good, please.', 'Bad, thanks.', 'Yes, thanks.'],
+  'Чудово!': ['Great!', 'Terrible!', 'Strange!', 'Slowly!'],
+  'Нормально.': ['OK, fine.', 'Not normal.', 'Very bad.', 'Normally, no.'],
+  'Як вас звати?': ['What is your name? (formal)', 'What is your name? (informal)', 'What is his name?', 'Where are you from?'],
+  'Як тебе звати?': ['What is your name? (informal)', 'What is your name? (formal)', 'What is her name?', 'Who are you?'],
+  'Мене звати Кріс.': ['My name is Chris.', 'Your name is Chris.', 'His name is Chris.', 'I am calling Chris.'],
+  'Звідки ви?': ['Where are you from? (formal)', 'Where are you from? (informal)', 'Where are you?', 'Where are you going?'],
+  'Я з Канади.': ['I am from Canada.', 'I am in Canada.', 'I am going to Canada.', 'I live in Canada.'],
+  'Я з Франції.': ['I am from France.', 'I am in France.', 'I am going to France.', 'I live in France.'],
+  'Скільки вам років?': ['How old are you? (formal)', 'How old are you? (informal)', 'How old am I?', 'How many children do you have?'],
+  'Мені дванадцять років.': ['I am 12.', 'I am 2.', 'I am 20.', 'I am 21.'],
+  'Мені двадцять два роки.': ['I am 22.', 'I am 2.', 'I am 20.', 'I am 12.'],
+  'Мені тридцять два роки.': ['I am 32.', 'I am 23.', 'I am 30.', 'I am 42.'],
+  'Мені сорок чотири роки.': ['I am 44.', 'I am 14.', 'I am 40.', 'I am 4.'],
+  'Мені сорок п’ять років.': ['I am 45.', 'I am 54.', 'I am 40.', 'I am 15.'],
+};
 </script>
 <script src="lesson.js"></script>
 </body>

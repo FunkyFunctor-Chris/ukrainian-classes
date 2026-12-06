@@ -22,6 +22,8 @@ body.no-tr .tr { display: none; }
 /* Practice (listening quiz) — phone first */
 #practice { max-width: 520px; margin: 1.5rem auto; text-align: center; }
 #practice button { font: inherit; border-radius: 10px; border: 1px solid #ccc; background: #fff; padding: .8rem 1rem; cursor: pointer; touch-action: manipulation; }
+.pq-opt { display: inline-block; font-size: 1.1rem; padding: .3rem .6rem; border: 1px solid #ccc; border-radius: 8px; }
+.pq-opt input { transform: scale(1.3); margin-right: .3rem; }
 .pq-score { font-weight: 600; color: #0057b7; }
 .pq-task { font-size: 1.3rem; font-weight: 600; min-height: 1.6em; }
 .pq-prompt { display: flex; gap: .5rem; }
