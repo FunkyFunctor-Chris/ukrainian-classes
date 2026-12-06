@@ -8,10 +8,14 @@ https://funkyfunctor-chris.github.io/ukrainian-classes/
 
 When Chris pastes new notes:
 
-1. Create `lesson-NNN.html` by copying the structure/CSS/script of `lesson-001.html`.
+1. Create `lesson-NNN.html` by copying the structure of `lesson-001.html` (tabs, `notes`/`practice` sections,
+   `lesson.css`, `lesson.js`). Keep the UI in Cyrillic as much as possible.
    - Each phrase: `<td class="uk">` Cyrillic, `<td class="tr">` transliteration, meaning, notes.
    - Header cells of transliteration columns also get `class="tr"` (hidden by the toggle).
    - Add grammar/concept explanations as `<div class="note">` tips.
+   - Fill `PAIRS` (practice game): groups of questions `q` and their answers `a`; groups must not share
+     valid answers. Every text must exactly match a `td.uk` cell so it has audio (the page logs a console
+     warning otherwise).
 2. **Corrections go in the chat reply only, not in the page.** Keep the notes clean: show the
    correct form, list what was wrong (original → fixed, with a short reason) in the reply.
 3. Transliteration: Ukrainian national system (и = y, і = i, ї = i/yi, я = ia/ya, ю = iu/yu, х = kh, ц = ts).
@@ -20,3 +24,12 @@ When Chris pastes new notes:
    fails (no age key available), ask Chris to run it. Never print or decrypt the secrets to stdout. Then verify every `data-audio` points to an
    existing, non-empty mp3.
 6. `git add` is fine; never commit — Chris commits and pushes the changes.
+
+## Practice game: cumulative (decided, not built yet)
+
+From lesson 2 on, a lesson's practice game must mix phrases from that lesson **and all earlier
+lessons**, never later ones. Build this when lesson 2 is added. Things to handle:
+- The audio lookup in `lesson.js` only sees the current page's `td.uk` cells, so earlier lessons'
+  phrases need another source (e.g. each lesson's `PAIRS` in its own file, plus a text→audio index
+  written by `generate_audio.py`).
+- Groups from different lessons must not share valid answers.

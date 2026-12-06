@@ -1,0 +1,35 @@
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+h1 { border-bottom: 3px solid #ffd500; padding-bottom: .3rem; }
+h2 { color: #0057b7; margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+th, td { border: 1px solid #ddd; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { background: #f3f6fb; }
+td.uk { font-size: 1.15rem; font-weight: 600; white-space: nowrap; }
+td.tr { font-style: italic; color: #555; }
+.note { background: #fffbe6; border-left: 4px solid #ffd500; padding: .6rem .9rem; margin: 1rem 0; }
+code { background: #f2f2f2; padding: 0 .25rem; border-radius: 3px; }
+small { color: #777; }
+.uk { cursor: pointer; }
+.uk:hover { color: #0057b7; }
+body.no-tr .tr { display: none; }
+.bar { position: sticky; top: 0; background: #fff; padding: .4rem 0; border-bottom: 1px solid #eee; }
+
+/* Tabs */
+.tabs { display: flex; gap: .4rem; margin-bottom: .4rem; }
+.tabs button { flex: 1; font: inherit; font-size: 1.1rem; padding: .6rem; border: 1px solid #ccc; background: #f3f6fb; border-radius: 8px; cursor: pointer; }
+.tabs button.on { background: #0057b7; color: #fff; border-color: #0057b7; }
+
+/* Practice (listening quiz) — phone first */
+#practice { max-width: 520px; margin: 1.5rem auto; text-align: center; }
+#practice button { font: inherit; border-radius: 10px; border: 1px solid #ccc; background: #fff; padding: .8rem 1rem; cursor: pointer; touch-action: manipulation; }
+.pq-score { font-weight: 600; color: #0057b7; }
+.pq-task { font-size: 1.3rem; font-weight: 600; min-height: 1.6em; }
+.pq-prompt { display: flex; gap: .5rem; }
+#practice #pq-play { flex: 1; font-size: 1.3rem; background: #ffd500; border-color: #e6c000; }
+.pq-text { font-size: 1.4rem; font-weight: 600; color: #0057b7; }
+#pq-choices { display: grid; gap: .6rem; margin: 1rem 0; }
+#pq-choices button { font-size: 1.25rem; text-align: left; }
+#pq-choices button:disabled { opacity: 1; color: inherit; cursor: default; }
+#pq-choices button.ok { background: #2e9e4f; color: #fff; border-color: #2e9e4f; }
+#pq-choices button.bad { background: #d33; color: #fff; border-color: #d33; }
+#practice #pq-next { width: 100%; font-size: 1.3rem; background: #0057b7; color: #fff; border-color: #0057b7; }
