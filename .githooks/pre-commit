@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Refuse to commit secrets.enc.env unless it is sops-encrypted.
+set -euo pipefail
+f=secrets.enc.env
+git diff --cached --name-only --diff-filter=ACMR | grep -qx "$f" || exit 0
+
+staged=$(git show ":$f")
+plain=$(grep -vE '^\s*(#|$)' <<<"$staged" | grep -vE '^sops_' | grep -vE '^[A-Za-z_][A-Za-z0-9_]*=ENC\[' || true)
+if [ -n "$plain" ] || ! grep -q '^sops_mac=' <<<"$staged"; then
+  echo "pre-commit: $f is not sops-encrypted. Run: sops -e -i $f && git add $f" >&2
+  exit 1
+fi
