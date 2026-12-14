@@ -11,6 +11,7 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 
 ## Lessons
 
+- [The alphabet](alphabet.html) — the 33 letters with their names and recorded sounds; game: hear a letter's sound, pick the letter; tick **✅ Прибирати вгадані** to drop the letters you got right until all are found
 - [Lesson 1](lesson-001.html) — greetings, introductions, where you're from, age
 - [Lesson 2](lesson-002.html) — where you live, work & study, languages, what you love, food, at a café
 

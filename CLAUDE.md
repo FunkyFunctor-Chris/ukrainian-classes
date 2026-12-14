@@ -4,6 +4,10 @@ Chris takes Ukrainian lessons (studying alongside their daughter) and dumps raw 
 This repo is published on GitHub Pages and shared with the teacher and family:
 https://funkyfunctor-chris.github.io/ukrainian-classes/
 
+`alphabet.html` is a standalone page (letter table + its own letter game, inline script); it is not part of
+the cumulative lesson game. Its audio is recorded (course audio cut per letter into `audio/letters/NN.mp3`,
+alphabet order), not generated: its cells are `td.letter`, not `.uk`, so `generate_audio.py` leaves them alone.
+
 ## After each lesson
 
 When Chris pastes new notes:

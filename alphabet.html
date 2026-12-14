@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukrainian — The alphabet (Абетка)</title>
+<link rel="stylesheet" href="lesson.css">
+<style>
+  td.letter { font-size: 2rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  td.letter:hover { color: #0057b7; }
+  #pq-choices.letters { grid-template-columns: 1fr 1fr; }
+  #practice #pq-choices.letters button { font-size: 2.4rem; text-align: center; padding: .6rem; }
+  #practice #pq-choices.letters button:only-child { grid-column: 1 / -1; font-size: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>Ukrainian — The alphabet</h1>
+<p><small>Абетка: 33 letters. Click a letter to hear its sound.</small></p>
+<div class="bar">
+  <nav class="tabs"><button data-tab="notes">📖 Абетка</button><button data-tab="practice">🎧 Вправи</button></nav>
+  <label><input type="checkbox" id="trt"> Show transliteration</label>
+  &nbsp;·&nbsp; <small>🔊 Click a letter to hear it.</small>
+</div>
+
+<section id="notes">
+<table>
+  <tr><th>Letter</th><th>Its name</th><th class="tr">Latin</th></tr>
+  <tr><td class="letter" data-audio="audio/letters/01.mp3">А а</td><td>а</td><td class="tr">a</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/02.mp3">Б б</td><td>бе</td><td class="tr">b</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/03.mp3">В в</td><td>ве</td><td class="tr">v</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/04.mp3">Г г</td><td>ге</td><td class="tr">h</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/05.mp3">Ґ ґ</td><td>ґе</td><td class="tr">g</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/06.mp3">Д д</td><td>де</td><td class="tr">d</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/07.mp3">Е е</td><td>е</td><td class="tr">e</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/08.mp3">Є є</td><td>є</td><td class="tr">ye / ie</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/09.mp3">Ж ж</td><td>же</td><td class="tr">zh</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/10.mp3">З з</td><td>зе</td><td class="tr">z</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/11.mp3">И и</td><td>и</td><td class="tr">y</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/12.mp3">І і</td><td>і</td><td class="tr">i</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/13.mp3">Ї ї</td><td>ї</td><td class="tr">yi / i</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/14.mp3">Й й</td><td>йот</td><td class="tr">y / i</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/15.mp3">К к</td><td>ка</td><td class="tr">k</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/16.mp3">Л л</td><td>ел</td><td class="tr">l</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/17.mp3">М м</td><td>ем</td><td class="tr">m</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/18.mp3">Н н</td><td>ен</td><td class="tr">n</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/19.mp3">О о</td><td>о</td><td class="tr">o</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/20.mp3">П п</td><td>пе</td><td class="tr">p</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/21.mp3">Р р</td><td>ер</td><td class="tr">r</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/22.mp3">С с</td><td>ес</td><td class="tr">s</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/23.mp3">Т т</td><td>те</td><td class="tr">t</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/24.mp3">У у</td><td>у</td><td class="tr">u</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/25.mp3">Ф ф</td><td>еф</td><td class="tr">f</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/26.mp3">Х х</td><td>ха</td><td class="tr">kh</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/27.mp3">Ц ц</td><td>це</td><td class="tr">ts</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/28.mp3">Ч ч</td><td>че</td><td class="tr">ch</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/29.mp3">Ш ш</td><td>ша</td><td class="tr">sh</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/30.mp3">Щ щ</td><td>ща</td><td class="tr">shch</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/31.mp3">Ь ь</td><td>м’який знак</td><td class="tr">’ (or nothing)</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/32.mp3">Ю ю</td><td>ю</td><td class="tr">yu / iu</td></tr>
+  <tr><td class="letter" data-audio="audio/letters/33.mp3">Я я</td><td>я</td><td class="tr">ya / ia</td></tr>
+</table>
+</section>
+
+<section id="practice" hidden>
+  <div class="pq-opts"><label class="pq-opt"><input type="checkbox" id="pq-drop"> ✅ Прибирати вгадані</label></div>
+  <p class="pq-score" id="pq-score"></p>
+  <p class="pq-task" id="pq-task">Слухай і обирай!</p>
+  <div class="pq-prompt"><button id="pq-play">▶️ Почати</button></div>
+  <div id="pq-choices" class="letters"></div>
+  <button id="pq-next" hidden>Далі ➜</button>
+  <p class="tr"><small>Слухай і обирай = listen and choose · Почати = start · Ще раз = again · Знайди літеру = find the letter · Прибирати вгадані = remove the ones you got right ·
+    Залишилось = left · Усі літери вгадано = all letters found · Почати знову = start again ·
+    Правильно = correct · Ні = no · Далі = next · Рахунок = score · Серія = streak · Рекорд = record</small></p>
+</section>
+
+<script src="lesson.js"></script>
+<script>
+// Letter game: hear a letter's sound, pick the letter. Letters and clips come from the table above
+// (recorded from the course audio, cut per letter into audio/letters/NN.mp3 in alphabet order).
+(() => {
+  const $ = id => document.getElementById(id);
+  const player = new Audio();
+  const play = src => { player.src = src; player.play(); };
+  const L = [...document.querySelectorAll('td.letter')].map(td => ({ letter: td.textContent, audio: td.dataset.audio }));
+  document.querySelectorAll('td.letter').forEach(td => td.onclick = () => play(td.dataset.audio));
+
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const KEY = 'best:' + location.pathname;
+  const st = { ok: 0, n: 0, streak: 0, best: +localStorage.getItem(KEY) || 0 };
+  let cur = null;
+  // Remove the ones you got right: off by default, remembered per device; wrong answers stay in play
+  const found = new Set();
+  $('pq-drop').checked = localStorage.getItem('pq-drop') === '1';
+  $('pq-drop').onchange = e => { found.clear(); localStorage.setItem('pq-drop', e.target.checked ? '1' : '0'); score(); };
+  const left = () => L.filter(x => !found.has(x));
+  const score = () => $('pq-score').textContent = `Рахунок: ${st.ok} / ${st.n} · Серія: ${st.streak} 🔥 · Рекорд: ${st.best} 🏆`
+    + ($('pq-drop').checked ? ` · Залишилось: ${left().length}` : '');
+
+  function round() {
+    const pool = $('pq-drop').checked ? left() : L;
+    if (!pool.length) return finished();
+    let next;
+    do next = pick(pool); while (cur && next === cur.x && pool.length > 1);
+    cur = { x: next, done: false };
+    $('pq-task').textContent = 'Знайди літеру';
+    $('pq-play').textContent = '🔊 Ще раз';
+    $('pq-next').hidden = true;
+    const options = [next, ...shuffle(L.filter(y => y !== next)).slice(0, 3)];
+    $('pq-choices').replaceChildren(...shuffle(options).map(y => {
+      const b = document.createElement('button');
+      b.textContent = y.letter;
+      b.onclick = () => answer(b, y);
+      return b;
+    }));
+    play(next.audio);
+  }
+
+  function answer(btn, y) {
+    if (cur.done) return;
+    cur.done = true;
+    const good = y === cur.x;
+    st.n++;
+    if (good) { st.ok++; st.streak++; if ($('pq-drop').checked) found.add(cur.x); } else st.streak = 0;
+    st.best = Math.max(st.best, st.streak);
+    localStorage.setItem(KEY, st.best);
+    $('pq-choices').querySelectorAll('button').forEach(b => { b.disabled = true; if (b.textContent === cur.x.letter) b.classList.add('ok'); });
+    if (!good) btn.classList.add('bad');
+    $('pq-task').textContent = good ? 'Правильно! 🎉' : 'Ні 😕';
+    $('pq-next').hidden = false;
+    score();
+  }
+
+  function finished() {
+    cur = null;
+    $('pq-task').textContent = 'Усі літери вгадано! 🎉';
+    $('pq-next').hidden = true;
+    const b = document.createElement('button');
+    b.textContent = '🔄 Почати знову';
+    b.onclick = () => { found.clear(); score(); round(); };
+    $('pq-choices').replaceChildren(b);
+  }
+
+  $('pq-play').onclick = () => cur ? play(cur.x.audio) : round();
+  $('pq-next').onclick = round;
+  score();
+})();
+</script>
+</body>
+</html>
