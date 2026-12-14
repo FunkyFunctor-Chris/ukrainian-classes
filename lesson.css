@@ -22,6 +22,7 @@ body.no-tr .tr { display: none; }
 /* Practice (listening quiz) — phone first */
 #practice { max-width: 520px; margin: 1.5rem auto; text-align: center; }
 #practice button { font: inherit; border-radius: 10px; border: 1px solid #ccc; background: #fff; padding: .8rem 1rem; cursor: pointer; touch-action: manipulation; }
+.pq-opts { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
 .pq-opt { display: inline-block; font-size: 1.1rem; padding: .3rem .6rem; border: 1px solid #ccc; border-radius: 8px; }
 .pq-opt input { transform: scale(1.3); margin-right: .3rem; }
 .pq-score { font-weight: 600; color: #0057b7; }
@@ -35,3 +36,19 @@ body.no-tr .tr { display: none; }
 #pq-choices button.ok { background: #2e9e4f; color: #fff; border-color: #2e9e4f; }
 #pq-choices button.bad { background: #d33; color: #fff; border-color: #d33; }
 #practice #pq-next { width: 100%; font-size: 1.3rem; background: #0057b7; color: #fff; border-color: #0057b7; }
+
+/* Easy-read (dyslexia-friendly) styling, always on: Andika, a SIL font made for beginning readers with clear,
+   non-mirrored letter shapes and full Ukrainian Cyrillic; plus extra spacing, no italics, off-white page. */
+@font-face { font-family: Andika; font-weight: 400; font-display: swap; src: url(fonts/andika-latin-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Andika; font-weight: 700; font-display: swap; src: url(fonts/andika-latin-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Andika; font-weight: 400; font-display: swap; src: url(fonts/andika-cyrillic-400.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Andika; font-weight: 700; font-display: swap; src: url(fonts/andika-cyrillic-700.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+body { font-family: Andika, Verdana, sans-serif; font-size: 1.15rem; line-height: 1.8; letter-spacing: .04em; word-spacing: .16em; background: #fdfaf2; color: #1a1a1a; }
+.bar { background: #fdfaf2; }
+i, em, td.tr { font-style: normal; }
+td.uk, .pq-text, #pq-choices button { font-size: 1.35rem; }
+th, td { padding: .6rem .7rem; }

@@ -1,7 +1,8 @@
 // Shared lesson behaviour: tabs, click-to-hear, transliteration toggle, and the listening quiz.
-// The quiz uses a top-level `const PAIRS = [{ q: [questions...], a: [answers...] }, ...]` defined by each lesson:
-// every question in a group is answered by every answer in the same group, never by another group's.
-(() => {
+// Quiz data: each quiz-NNN.js pushes { pairs: [{ q: [questions...], a: [answers...] }, ...], meanings } onto
+// window.QUIZ; a page loads its own lesson's file and all earlier ones (cumulative game), its own last.
+// Every question in a group is answered by every answer in the same group, never by another group's.
+(async () => {
   const $ = id => document.getElementById(id);
   const player = new Audio();
   const play = src => { if (src) { player.src = src; player.play(); } };
@@ -33,18 +34,40 @@
   show(location.hash === '#practice' ? 'practice' : 'notes');
 
   // Listening quiz, with an optional second step: pick the English translation of the right phrase.
-  // MEANINGS (optional, per lesson): { phrase: [correct English, trap, trap, trap, ...] }. Traps are mixed
+  // meanings (optional, per lesson): { phrase: [correct English, trap, trap, trap, ...] }. Traps are mixed
   // with the meanings of the other phrases on the same side of the same group (e.g. other ages).
-  const P = typeof PAIRS === 'undefined' ? null : PAIRS; // top-level const isn't on window
-  const M = typeof MEANINGS === 'undefined' ? {} : MEANINGS;
-  if (!P) return;
-  P.flatMap(g => [...g.q, ...g.a]).forEach(t => {
-    if (!audio[t]) console.warn('No audio for quiz phrase:', t);
+  const Q = window.QUIZ || [];
+  if (!Q.length) return;
+  // Groups with the same questions merge across lessons (e.g. lesson 2 adds answers to "Звідки ви?")
+  const groups = new Map();
+  Q.forEach(l => l.pairs.forEach(g => {
+    const k = [...g.q].sort().join('|'), m = groups.get(k);
+    if (m) m.a.push(...g.a); else groups.set(k, { q: g.q, a: [...g.a], overlap: g.overlap });
+  }));
+  const P = [...groups.values()];
+  const M = Object.assign({}, ...Q.map(l => l.meanings));
+  // Earlier lessons' phrases aren't on this page: their clip is audio/<first 12 hex of sha1(text)>.mp3,
+  // the name generate_audio.py gives it. ponytail: needs crypto.subtle (https, localhost or file://).
+  const sha1 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(t)))]
+    .map(b => b.toString(16).padStart(2, '0')).join('');
+  const own = new Set(Q[Q.length - 1].pairs.flatMap(g => [...g.q, ...g.a]));
+  const seen = new Map();
+  await Promise.all(P.flatMap((g, i) => [...g.q, ...g.a].map(async t => {
+    if (seen.has(t) && seen.get(t) !== i) console.warn('Quiz phrase in two groups:', t);
+    seen.set(t, i);
     if (!M[t]) console.warn('No translation for quiz phrase:', t);
-  });
+    if (audio[t]) return;
+    if (own.has(t)) console.warn('No audio for quiz phrase:', t);
+    audio[t] = `audio/${(await sha1(t)).slice(0, 12)}.mp3`;
+  })));
 
   $('practice').innerHTML = `
-    <label class="pq-opt"><input type="checkbox" id="pq-tr"> 🇬🇧 Переклад</label>
+    <div class="pq-opts">
+      <label class="pq-opt"><input type="checkbox" id="pq-a"> 💬 Знайди відповідь</label>
+      <label class="pq-opt"><input type="checkbox" id="pq-q"> ❓ Знайди питання</label>
+      <label class="pq-opt"><input type="checkbox" id="pq-t"> 🇬🇧 Знайди переклад</label>
+      <label class="pq-opt"><input type="checkbox" id="pq-norep"> 🚫🔁 Без повторів</label>
+    </div>
     <p class="pq-score" id="pq-score"></p>
     <p class="pq-task" id="pq-task">Слухай і обирай!</p>
     <div class="pq-prompt">
@@ -55,8 +78,9 @@
     <div id="pq-choices"></div>
     <button id="pq-next" hidden>Далі ➜</button>
     <p class="tr"><small>Слухай і обирай = listen and choose · Почати = start · Ще раз = again ·
-      Обери відповідь / питання = choose the answer / question · Що це означає? = what does it mean? ·
-      Переклад = translation · Правильно = correct · Ні = no · Далі = next · Рахунок = score ·
+      Знайди відповідь / питання / переклад = find the answer / question / translation ·
+      Без повторів = no repeats · Усі фрази пройдено = all phrases done · Почати знову = start again ·
+      Що це означає? = what does it mean? · Правильно = correct · Ні = no · Далі = next · Рахунок = score ·
       Серія = streak · Рекорд = record</small></p>`;
 
   const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -65,8 +89,19 @@
   const st = { ok: 0, n: 0, streak: 0, best: +localStorage.getItem(KEY) || 0 };
   let cur = null, lastPrompt = null;
 
-  $('pq-tr').checked = localStorage.getItem('pq-tr') === '1';
-  $('pq-tr').onchange = e => localStorage.setItem('pq-tr', e.target.checked ? '1' : '0');
+  // Round types, all on by default, remembered per device; at least one stays on. Changes apply from the next round.
+  const OPTS = ['pq-a', 'pq-q', 'pq-t'];
+  OPTS.forEach(id => {
+    $(id).checked = localStorage.getItem(id) !== '0';
+    $(id).onchange = e => {
+      if (!OPTS.some(o => $(o).checked)) e.target.checked = true;
+      localStorage.setItem(id, e.target.checked ? '1' : '0');
+    };
+  });
+  // No repeats: off by default; each prompt is asked once until everything has been asked (or it's unticked)
+  const asked = new Set();
+  $('pq-norep').checked = localStorage.getItem('pq-norep') === '1';
+  $('pq-norep').onchange = e => { asked.clear(); localStorage.setItem('pq-norep', e.target.checked ? '1' : '0'); };
 
   const score = () => $('pq-score').textContent =
     `Рахунок: ${st.ok} / ${st.n} · Серія: ${st.streak} 🔥 · Рекорд: ${st.best} 🏆`;
@@ -89,29 +124,51 @@
     play(audio[phrase]);
   }
 
+  // Hear a question → find the answer (side 'q'), hear an answer → find the question (side 'a'); "find the
+  // translation" follows each of those, or is the whole round when both are off.
   function round() {
-    let g, side, prompt;
-    do {
-      g = Math.floor(Math.random() * P.length);
-      side = Math.random() < .5 ? 'q' : 'a';
-      prompt = pick(P[g][side]);
-    } while (prompt === lastPrompt);
+    const sides = [...($('pq-a').checked ? ['q'] : []), ...($('pq-q').checked ? ['a'] : [])];
+    const onlyTr = !sides.length;
+    const key = c => (onlyTr ? 't' : c.side) + ':' + c.prompt; // the same phrase as a question vs as an answer is a different exercise
+    let pool = P.flatMap((grp, g) => (onlyTr ? ['q', 'a'] : sides).flatMap(side => grp[side].map(prompt => ({ g, side, prompt }))))
+      .filter(c => !onlyTr || M[c.prompt]);
+    if ($('pq-norep').checked) {
+      pool = pool.filter(c => !asked.has(key(c)));
+      if (!pool.length) return finished();
+    }
+    if (pool.some(c => c.prompt !== lastPrompt)) pool = pool.filter(c => c.prompt !== lastPrompt);
+    const g = pick([...new Set(pool.map(c => c.g))]); // group first, so big groups (e.g. ages) don't crowd out the rest
+    const { side, prompt } = pick(pool.filter(c => c.g === g));
+    asked.add(key({ side, prompt }));
     lastPrompt = prompt;
+    if (onlyTr) return translate(prompt, P[g][side], false);
     const other = side === 'q' ? 'a' : 'q';
     const correct = pick(P[g][other]);
-    const wrong = shuffle(P.map((_, i) => i).filter(i => i !== g)).slice(0, 3).map(i => pick(P[i][other]));
+    // Groups sharing an `overlap` key can answer each other ("Що ви любите?" → "Риба."): never wrong options
+    const wrong = shuffle(P.map((_, i) => i).filter(i => i !== g && !(P[g].overlap && P[i].overlap === P[g].overlap))).slice(0, 3).map(i => pick(P[i][other]));
     ask({
-      task: side === 'q' ? 'Обери відповідь' : 'Обери питання',
+      task: side === 'q' ? 'Знайди відповідь' : 'Знайди питання',
       phrase: prompt, showText: false, options: [correct, ...wrong], correct, reply: correct,
-      then: () => $('pq-tr').checked && M[correct] ? translate(correct, P[g][other]) : round(),
+      then: () => $('pq-t').checked && M[correct] ? translate(correct, P[g][other], true) : round(),
     });
   }
 
-  function translate(phrase, siblings) {
+  function finished() {
+    cur = { done: true, then: round };
+    $('pq-task').textContent = 'Усі фрази пройдено! 🎉';
+    $('pq-text').hidden = $('pq-show').hidden = $('pq-next').hidden = true;
+    const b = document.createElement('button');
+    b.textContent = '🔄 Почати знову';
+    b.onclick = () => { asked.clear(); round(); };
+    $('pq-choices').replaceChildren(b);
+  }
+
+  // showText: the phrase was just heard as an answer, so show it; on its own, it's listening first (👁 reveals it)
+  function translate(phrase, siblings, showText) {
     const [en, ...traps] = M[phrase];
     const sib = siblings.filter(t => t !== phrase && M[t]).map(t => M[t][0]);
     const wrong = shuffle([...new Set([...traps, ...sib])].filter(t => t !== en)).slice(0, 3);
-    ask({ task: 'Що це означає?', phrase, showText: true, options: [en, ...wrong], correct: en, then: round });
+    ask({ task: 'Що це означає?', phrase, showText, options: [en, ...wrong], correct: en, then: round });
   }
 
   function answer(btn, text) {

@@ -11,30 +11,30 @@ When Chris pastes new notes:
 1. Create `lesson-NNN.html` by copying the structure of `lesson-001.html` (tabs, `notes`/`practice` sections,
    `lesson.css`, `lesson.js`). Keep the UI in Cyrillic as much as possible.
    - Each phrase: `<td class="uk">` Cyrillic, `<td class="tr">` transliteration, meaning, notes.
+   - Ukrainian words/phrases inside the notes column get audio, not transliteration: wrap them in
+     `<b class="uk">` (or `<span class="uk">` when they contain a `<b>`, e.g. вивчаю англійськ<b>у</b>).
    - Header cells of transliteration columns also get `class="tr"` (hidden by the toggle).
    - Add grammar/concept explanations as `<div class="note">` tips.
-   - Fill `PAIRS` (practice game): groups of questions `q` and their answers `a`; groups must not share
-     valid answers. Every text must exactly match a `td.uk` cell so it has audio (the page logs a console
-     warning otherwise).
-   - Fill `MEANINGS` for every `PAIRS` phrase: `[correct English, trap, trap, trap, ...]`. Traps should be
+   - Practice game data goes in `quiz-NNN.js`; the page loads `quiz-001.js` … `quiz-NNN.js` (its own last),
+     then `lesson.js`. The game is cumulative: this lesson and all earlier ones, never later ones.
+   - Fill `pairs`: groups of questions `q` and their answers `a`; groups must not share valid answers,
+     including across lessons. A group with exactly the same `q` as an earlier lesson's is merged into it
+     (use this to add answers, e.g. to "Звідки ви?"). If groups unavoidably can answer each other ("Що ви
+     любите?" vs "Риба."), give them the same `overlap` key: they then never supply each other's wrong options. Every text of this lesson's file must exactly match a
+     `td.uk` cell on its page so it has audio; earlier lessons' clips are found by hashed file name
+     (`audio/<sha1[:12]>.mp3`, same as `generate_audio.py`). The page logs console warnings for missing
+     audio/translations and for phrases in two groups.
+   - Fill `meanings` for every `pairs` phrase: `[correct English, trap, trap, trap, ...]`. Traps should be
      near-misses that test real understanding (swapped/nearby numbers, formal vs informal, from vs in, my vs
      your). Meanings of sibling phrases in the same group are added as traps automatically, so English
      meanings within a group must be distinct.
-2. **Corrections go in the chat reply only, not in the page.** Keep the notes clean: show the
+2. **Use the teacher's forms** as the main phrase, even when another form is more standard; put the
+   alternative in the notes column ("Also: …"), e.g. Я люблю мою дочку (also: свою дочку).
+3. **Corrections go in the chat reply only, not in the page.** Keep the notes clean: show the
    correct form, list what was wrong (original → fixed, with a short reason) in the reply.
-3. Transliteration: Ukrainian national system (и = y, і = i, ї = i/yi, я = ia/ya, ю = iu/yu, х = kh, ц = ts).
-4. Add the lesson to `index.html` and to the Lessons list in `README.md`.
-5. Audio: run `./audio.sh lesson-NNN.html` (decrypts `secrets.enc.env` with sops/age). If decryption
+4. Transliteration: Ukrainian national system (и = y, і = i, ї = i/yi, я = ia/ya, ю = iu/yu, х = kh, ц = ts).
+5. Add the lesson to `index.html` and to the Lessons list in `README.md`.
+6. Audio: run `./audio.sh lesson-NNN.html` (decrypts `secrets.enc.env` with sops/age). If decryption
    fails (no age key available), ask Chris to run it. Never print or decrypt the secrets to stdout. Then verify every `data-audio` points to an
    existing, non-empty mp3.
-6. `git add` is fine; never commit — Chris commits and pushes the changes.
-
-## Practice game: cumulative (decided, not built yet)
-
-From lesson 2 on, a lesson's practice game must mix phrases from that lesson **and all earlier
-lessons**, never later ones. Build this when lesson 2 is added. Things to handle:
-- The audio lookup in `lesson.js` only sees the current page's `td.uk` cells, so earlier lessons'
-  phrases need another source (e.g. each lesson's `PAIRS` in its own file, plus a text→audio index
-  written by `generate_audio.py`).
-- Groups from different lessons must not share valid answers.
-- `MEANINGS` from earlier lessons must come along too (translation step).
+7. `git add` is fine; never commit — Chris commits and pushes the changes.
