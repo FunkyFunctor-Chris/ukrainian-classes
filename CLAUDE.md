@@ -7,6 +7,8 @@ https://funkyfunctor-chris.github.io/ukrainian-classes/
 `alphabet.html` is a standalone page (letter table + its own letter game, inline script); it is not part of
 the cumulative lesson game. Its audio is recorded (course audio cut per letter into `audio/letters/NN.mp3`,
 alphabet order), not generated: its cells are `td.letter`, not `.uk`, so `generate_audio.py` leaves them alone.
+Its `td.cur` column shows each letter in cursive (Marck Script, self-hosted Cyrillic subset; it was picked over
+Bad Script because its т/д/г look like real Ukrainian handwriting). Cursive is optional: hidden by default (✍️ toggle), and its game mode is off by default.
 
 ## After each lesson
 
