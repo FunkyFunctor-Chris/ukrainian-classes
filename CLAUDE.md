@@ -37,7 +37,8 @@ When Chris pastes new notes:
 3. **Corrections go in the chat reply only, not in the page.** Keep the notes clean: show the
    correct form, list what was wrong (original → fixed, with a short reason) in the reply.
 4. Transliteration: Ukrainian national system (и = y, і = i, ї = i/yi, я = ia/ya, ю = iu/yu, х = kh, ц = ts).
-5. Add the lesson to `index.html` and to the Lessons list in `README.md`.
+5. Add the lesson to `index.html` (copy an existing `.card`: icon, “Урок N”, one-line summary, 🎧 Вправи link to
+   `#practice`) and to the Lessons list in `README.md`.
 6. Audio: run `./audio.sh lesson-NNN.html` (decrypts `secrets.enc.env` with sops/age). If decryption
    fails (no age key available), ask Chris to run it. Never print or decrypt the secrets to stdout. Then verify every `data-audio` points to an
    existing, non-empty mp3.

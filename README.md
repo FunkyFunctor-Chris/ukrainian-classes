@@ -20,7 +20,7 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 1. Create `lesson-NNN.html` (copy an existing lesson; styles and behaviour are shared in `lesson.css` / `lesson.js`). Put Ukrainian text in `<td class="uk">` cells and transliterations in `class="tr"` cells. Ukrainian words inside the notes column go in `<b class="uk">` (or `<span class="uk">`) so they get audio too.
    Practice game data goes in `quiz-NNN.js` (copy an existing one): `pairs` lists question/answer groups, where every question in a group is answered by every answer in that group; `meanings` gives each phrase the correct English first, then at least three traps. The page loads `quiz-001.js` … `quiz-NNN.js` (its own last) before `lesson.js`, so the game is cumulative. A group with exactly the same questions as an earlier lesson's is merged into it (e.g. new answers to "Звідки ви?"); otherwise groups must not share valid answers. Groups that unavoidably can answer each other (e.g. "Що ви любите?" and "Курка чи риба?") share an `overlap` key, so neither supplies the other's wrong options.
    This lesson's phrases must match its `td.uk` cells exactly (that is how their audio is found); earlier lessons' clips are found by their file name, the hash of the text.
-2. Add a link to it in `index.html` and in the list above.
+2. Add a card for it in `index.html` (copy an existing one) and a link in the list above.
 3. Generate the audio with [ElevenLabs](https://elevenlabs.io):
 
    ```bash
