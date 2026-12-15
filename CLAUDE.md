@@ -16,6 +16,7 @@ When Chris pastes new notes:
 
 1. Create `lesson-NNN.html` by copying the structure of `lesson-001.html` (tabs, `notes`/`practice` sections,
    `lesson.css`, `lesson.js`). Keep the UI in Cyrillic as much as possible.
+   - Breadcrumbs above the `<h1>`: `<nav class="crumbs"><a href="index.html">🏠 Українська</a> › Урок N</nav>`.
    - Each phrase: `<td class="uk">` Cyrillic, `<td class="tr">` transliteration, meaning, notes.
    - Ukrainian words/phrases inside the notes column get audio, not transliteration: wrap them in
      `<b class="uk">` (or `<span class="uk">` when they contain a `<b>`, e.g. вивчаю англійськ<b>у</b>).

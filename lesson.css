@@ -52,3 +52,7 @@ body { font-family: Andika, Verdana, sans-serif; font-size: 1.15rem; line-height
 i, em, td.tr { font-style: normal; }
 td.uk, .pq-text, #pq-choices button { font-size: 1.35rem; }
 th, td { padding: .6rem .7rem; }
+/* Breadcrumbs back to the home page */
+.crumbs { font-size: 1rem; color: #555; margin: .6rem 0 -.6rem; }
+.crumbs a { color: #0057b7; font-weight: 700; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
