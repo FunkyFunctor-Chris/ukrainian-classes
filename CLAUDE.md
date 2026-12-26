@@ -9,6 +9,9 @@ the cumulative lesson game. Its audio is recorded (course audio cut per letter i
 alphabet order), not generated: its cells are `td.letter`, not `.uk`, so `generate_audio.py` leaves them alone.
 Its `td.cur` column shows each letter in cursive (Marck Script, self-hosted Cyrillic subset; it was picked over
 Bad Script because its т/д/г look like real Ukrainian handwriting). Cursive is optional: hidden by default (✍️ toggle), and its game mode is off by default.
+Its "⌨️ Латинкою" tab (type the transliteration) has no word list of its own: it fetches the lessons linked from `index.html` and reads
+their tables, taking one- and two-word entries. So `td.tr` must be exact (answers are graded against it) and the meaning must be the
+cell right after it; tables without `td.tr` are only read when their first header is "Meaning" (lesson 4 adjectives).
 
 ## After each lesson
 

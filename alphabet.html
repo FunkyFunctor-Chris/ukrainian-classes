@@ -25,6 +25,16 @@
   #practice #pq-choices.sounds button { font-size: 1.6rem; text-align: center; padding: .8rem .4rem; }
   #practice #pq-choices.sounds button:only-child { grid-column: 1 / -1; font-size: 1.3rem; }
   #pq-choices button.sel { background: #ffd500; border-color: #c9a800; }
+  /* Transliteration game: Cyrillic word on the left, answer box on the right */
+  #translit { max-width: 640px; margin: 1.5rem auto; text-align: center; }
+  #tl-form { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: center; }
+  #tl-word { font-size: 1.8rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+  #tl-in { font: inherit; font-size: 1.4rem; width: 100%; box-sizing: border-box; padding: .6rem; border: 4px solid #ccc; border-radius: 10px; background: #fff; }
+  #tl-in.ok { border-color: #2e9e4f; background: #eaf7ee; }
+  #tl-in.bad { border-color: #d33; background: #fdeeee; }
+  #tl-go { grid-column: 1 / -1; font: inherit; font-size: 1.3rem; padding: .8rem; border: 1px solid #0057b7; border-radius: 10px; background: #0057b7; color: #fff; cursor: pointer; }
+  #tl-result { min-height: 5.5em; }
+  #tl-level { font: inherit; }
 </style>
 </head>
 <body>
@@ -33,7 +43,7 @@
 <h1>Ukrainian — The alphabet</h1>
 <p><small>Абетка: 33 letters. Click a letter to hear its sound.</small></p>
 <div class="bar">
-  <nav class="tabs"><button data-tab="notes">📖 Абетка</button><button data-tab="practice">🎧 Вправи</button></nav>
+  <nav class="tabs"><button data-tab="notes">📖 Абетка</button><button data-tab="practice">🎧 Вправи</button><button data-tab="translit">⌨️ Латинкою</button></nav>
   <label><input type="checkbox" id="curt"> ✍️ Show handwriting</label> &nbsp;·&nbsp;
   <label><input type="checkbox" id="trt"> Show transliteration</label>
   &nbsp;·&nbsp; <small>🔊 Click a letter to hear it.</small>
@@ -103,6 +113,22 @@
   <button id="pq-next" hidden>Далі ➜</button>
   <p class="tr"><small>Слухай і обирай = listen and choose · Почати = start · Ще раз = again · Знайди літеру = find the letter · Слухай = listen · Рукописні = handwritten letters · Який звук? = which sound? · Натисни ще раз, щоб обрати = tap again to choose · Яка це літера? = which letter is this? · Прибирати вгадані = remove the ones you got right ·
     Залишилось = left · Усі літери вгадано = all letters found · Почати знову = start again ·
+    Правильно = correct · Ні = no · Далі = next · Рахунок = score · Серія = streak · Рекорд = record</small></p>
+</section>
+
+<section id="translit" hidden>
+  <div class="pq-opts"><label class="pq-opt">Рівень: <select id="tl-level"></select></label></div>
+  <p class="pq-score" id="tl-score"></p>
+  <p class="pq-task">Напиши латинкою!</p>
+  <form id="tl-form" hidden>
+    <p id="tl-word" lang="uk"></p>
+    <input id="tl-in" type="text" aria-label="Transliteration" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button id="tl-go"></button>
+  </form>
+  <div id="tl-result" role="status">Завантаження…</div>
+  <div class="note" style="text-align: left">💡 <b>я, ю, є, ї</b> are <b>ya, yu, ye, yi</b> at the start of a word, but <b>ia, iu, ie, i</b> inside it.
+    <b>й</b> is <b>i</b> inside a word. <b>ь</b> and <b>’</b> are not written. Capitals and punctuation don’t matter.</div>
+  <p class="tr"><small>Латинкою = in Latin letters · Рівень = level · Напиши = write · Перевірити = check · Завантаження = loading ·
     Правильно = correct · Ні = no · Далі = next · Рахунок = score · Серія = streak · Рекорд = record</small></p>
 </section>
 
@@ -232,6 +258,101 @@
   $('pq-play').onclick = () => cur ? play(cur.x.audio) : round();
   $('pq-next').onclick = round;
   score();
+})();
+</script>
+<script>
+// Transliteration game. Words, transliterations and meanings are read from the lesson pages' own tables, so a new
+// lesson linked from index.html becomes a new level by itself. Levels are cumulative (lesson 1 up to lesson N).
+(async () => {
+  const $ = id => document.getElementById(id);
+  const player = new Audio();
+  // Same form for the answer and the solution: no capitals, punctuation or extra spaces
+  const norm = s => s.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim().replace(/\s+/g, ' ');
+  const page = async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return new DOMParser().parseFromString(await r.text(), 'text/html');
+  };
+
+  // Words and two-word phrases of one lesson: [{ uk, tr, en, audio }]. Two kinds of rows: a td.tr cell followed by the
+  // meaning, or (adjective tables, first header "Meaning") several td.uk cells with the transliteration in a span.tr.
+  const words = doc => [...doc.querySelectorAll('tr')].flatMap(row => {
+    const uks = [...row.querySelectorAll('td.uk')], tr = row.querySelector('td.tr');
+    if (uks.length && tr) {
+      const u = uks[0].textContent.split(' / '), t = tr.textContent.split(' / '), en = tr.nextElementSibling.textContent;
+      return u.length === t.length ? u.map((x, i) => ({ uk: x, tr: t[i], en, audio: uks[0].dataset.audio })) : [];
+    }
+    if (row.closest('table').querySelector('th').textContent !== 'Meaning') return [];
+    return uks.map(c => {
+      const t = c.querySelector('.tr').textContent;
+      return { uk: c.textContent.replace(t, ''), tr: t, en: row.cells[0].textContent, audio: c.dataset.audio };
+    });
+  }).map(w => ({ ...w, uk: w.uk.replace(/[.!?…]/g, '').trim() })).filter(w => w.uk.split(' ').length <= 2);
+
+  let lessons;
+  try {
+    const links = [...(await page('index.html')).querySelectorAll('h2 a[href^="lesson-"]')].map(a => a.getAttribute('href'));
+    lessons = (await Promise.all(links.map(page))).map(words);
+  } catch (e) {
+    console.error(e);
+    $('tl-result').textContent = 'The words could not be loaded. Check your connection and reload (the game needs the website, not a page opened from disk).';
+    return;
+  }
+
+  const KEY = 'best:translit';
+  const st = { ok: 0, n: 0, streak: 0, best: +localStorage.getItem(KEY) || 0 };
+  let deck = [], cur = null, done = false;
+  const score = () => $('tl-score').textContent = `Рахунок: ${st.ok} / ${st.n} · Серія: ${st.streak} 🔥 · Рекорд: ${st.best} 🏆`;
+
+  // Every word of the level once, in random order, then reshuffled. A word seen in several lessons counts once.
+  function newDeck() {
+    const all = new Map(lessons.slice(0, +$('tl-level').value).flat().reverse().map(w => [norm(w.uk), w]));
+    return [...all.values()].map(w => [Math.random(), w]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+
+  function round() {
+    if (!deck.length) deck = newDeck();
+    cur = deck.pop();
+    done = false;
+    $('tl-word').textContent = cur.uk;
+    $('tl-in').value = $('tl-in').className = '';
+    $('tl-in').readOnly = false;
+    $('tl-go').textContent = 'Перевірити';
+    $('tl-result').replaceChildren();
+    $('tl-in').focus();
+  }
+
+  function check() {
+    if (!norm($('tl-in').value)) return $('tl-in').focus();
+    done = true;
+    const good = norm($('tl-in').value) === norm(cur.tr);
+    st.n++;
+    if (good) { st.ok++; st.streak++; } else st.streak = 0;
+    st.best = Math.max(st.best, st.streak);
+    localStorage.setItem(KEY, st.best);
+    $('tl-in').className = good ? 'ok' : 'bad';
+    $('tl-in').readOnly = true;
+    $('tl-go').textContent = 'Далі ➜';
+    const line = (cls, text) => Object.assign(document.createElement('div'), { className: cls, textContent: text });
+    $('tl-result').replaceChildren(
+      line('pq-task', good ? 'Правильно! 🎉' : 'Ні 😕'),
+      ...(good ? [] : [line('pq-text', norm(cur.tr))]),
+      line('', `🇬🇧 ${cur.en}`));
+    $('tl-go').focus();
+    score();
+    player.src = cur.audio;
+    player.play();
+  }
+
+  $('tl-level').replaceChildren(...lessons.map((_, i) => new Option(i ? `Уроки 1–${i + 1}` : 'Урок 1', i + 1)));
+  // Default: the latest lesson; the choice is remembered per device
+  const saved = +localStorage.getItem('tl-level');
+  $('tl-level').value = saved >= 1 && saved <= lessons.length ? saved : lessons.length;
+  $('tl-level').onchange = e => { localStorage.setItem('tl-level', e.target.value); deck = []; round(); };
+  $('tl-form').onsubmit = e => { e.preventDefault(); done ? round() : check(); };
+  $('tl-form').hidden = false;
+  score();
+  round();
 })();
 </script>
 </body>

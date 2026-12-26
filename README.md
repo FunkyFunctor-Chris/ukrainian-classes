@@ -14,11 +14,17 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 - [The alphabet](alphabet.html) — the 33 letters with their names, recorded sounds and handwritten (cursive) form
   ([Marck Script](https://fonts.google.com/specimen/Marck+Script), OFL licence in `fonts/OFL-MarckScript.txt`; hidden by default, ✍️ toggle);
   game: hear a letter's sound (🔊 Слухай) or, if ticked, see it handwritten (✍️ Рукописні, off by default), pick the printed letter;
-  or see a letter and pick its sound among 3 (🔤 Який звук?: tap to hear, tap again to choose; one wrong option sounds close, e.g. и/і, ш/щ); tick **✅ Прибирати вгадані** to drop the letters you got right until all are found
+  or see a letter and pick its sound among 3 (🔤 Який звук?: tap to hear, tap again to choose; one wrong option sounds close, e.g. и/і, ш/щ); tick **✅ Прибирати вгадані** to drop the letters you got right until all are found.
+  **⌨️ Латинкою** tab: type the transliteration of a word from the lessons (green box = right, red = wrong, then its meaning and audio);
+  pick the level (lesson 1, lessons 1–2, …). Direct link: `alphabet.html#translit`
 - [Lesson 1](lesson-001.html) — greetings, introductions, where you're from, age
 - [Lesson 2](lesson-002.html) — where you live, work & study, languages, what you love, food, at a café
+- [Lesson 3](lesson-003.html) — winter, New Year & Christmas, family, wishes, the festive table, "I have…"
+- [Lesson 4](lesson-004.html) — being tired, sweets, gender of nouns, adjectives, talking about winter
 
 ## Adding a lesson
+
+The transliteration game on the alphabet page reads its words from the lesson tables (one- and two-word entries), so a lesson linked from `index.html` becomes a new level automatically.
 
 1. Create `lesson-NNN.html` (copy an existing lesson; styles and behaviour are shared in `lesson.css` / `lesson.js`). Put Ukrainian text in `<td class="uk">` cells and transliterations in `class="tr"` cells. Ukrainian words inside the notes column go in `<b class="uk">` (or `<span class="uk">`) so they get audio too.
    Practice game data goes in `quiz-NNN.js` (copy an existing one): `pairs` lists question/answer groups, where every question in a group is answered by every answer in that group; `meanings` gives each phrase the correct English first, then at least three traps. The page loads `quiz-001.js` … `quiz-NNN.js` (its own last) before `lesson.js`, so the game is cumulative. A group with exactly the same questions as an earlier lesson's is merged into it (e.g. new answers to "Звідки ви?"); otherwise groups must not share valid answers. Groups that unavoidably can answer each other (e.g. "Що ви любите?" and "Курка чи риба?") share an `overlap` key, so neither supplies the other's wrong options.
