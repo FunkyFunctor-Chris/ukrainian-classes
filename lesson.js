@@ -21,7 +21,7 @@
   setTr(localStorage.getItem('show-tr') === '1');
   $('trt').addEventListener('change', e => { setTr(e.target.checked); localStorage.setItem('show-tr', e.target.checked ? '1' : '0'); });
 
-  // Tabs (#practice in the URL opens the quiz directly)
+  // Tabs (the tab's name in the URL opens it directly, e.g. #practice)
   const tabs = document.querySelectorAll('[data-tab]');
   const show = name => {
     tabs.forEach(b => b.classList.toggle('on', b.dataset.tab === name));
@@ -31,7 +31,7 @@
     show(b.dataset.tab);
     history.replaceState(null, '', '#' + b.dataset.tab);
   }));
-  show(location.hash === '#practice' ? 'practice' : 'notes');
+  show([...tabs].map(b => b.dataset.tab).find(t => '#' + t === location.hash) || 'notes');
 
   // Listening quiz, with an optional second step: pick the English translation of the right phrase.
   // meanings (optional, per lesson): { phrase: [correct English, trap, trap, trap, ...] }. Traps are mixed
