@@ -21,6 +21,7 @@ Notes from my Ukrainian lessons: vocabulary in Cyrillic with transliteration, me
 - [Lesson 2](lesson-002.html) — where you live, work & study, languages, what you love, food, at a café
 - [Lesson 3](lesson-003.html) — winter, New Year & Christmas, family, wishes, the festive table, "I have…"
 - [Lesson 4](lesson-004.html) — being tired, sweets, gender of nouns, adjectives, talking about winter
+- [Lesson 5](lesson-005.html) — my morning and my day, words for telling a story, yesterday, more nouns and their gender
 
 ## Adding a lesson
 
